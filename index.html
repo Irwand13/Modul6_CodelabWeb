@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Perpustakaan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Katalog Perpustakaan</h1>
+      <p>Frontend JavaScript murni terhubung ke REST API Laravel Modul 4-5.</p>
+    </header>
+
+    <section class="card">
+      <h2>Login Admin</h2>
+      <p class="hint">POST /api/books di backend perpustakaan dilindungi role admin, jadi login dulu sebelum menambah buku. Katalog tetap bisa dilihat tanpa login.</p>
+      <form id="login-form">
+        <label>Email
+          <input type="email" name="email" value="admin@gmail.com" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" required>
+        </label>
+        <p class="error" id="login-error"></p>
+        <p class="ok" id="login-status"></p>
+        <div class="row">
+          <button type="submit">Login</button>
+          <button type="button" id="logout-btn" class="ghost">Logout</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Tambah Buku</h2>
+      <form id="book-form" novalidate>
+        <label>Judul
+          <input type="text" name="title" placeholder="Judul buku">
+        </label>
+        <p class="error" id="error-title"></p>
+
+        <label>Penulis
+          <input type="text" name="author" placeholder="Nama penulis">
+        </label>
+        <p class="error" id="error-author"></p>
+
+        <label>Sampul (opsional)
+          <input type="file" name="file_path" accept=".jpg,.jpeg,.png,.webp">
+        </label>
+        <p class="error" id="error-file_path"></p>
+
+        <p class="error" id="form-error"></p>
+        <p class="ok" id="form-status"></p>
+        <button type="submit" id="submit-btn">Tambah Buku</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Daftar Buku</h2>
+        <button type="button" id="reload-btn" class="ghost">Muat Ulang</button>
+      </div>
+      <div id="book-list">Memuat data...</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
