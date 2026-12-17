@@ -9,10 +9,13 @@
 <body>
   <main class="wrap">
     <header>
+      <p class="kicker">Perpustakaan &middot; Codelab Modul 6</p>
       <h1>Katalog Perpustakaan</h1>
       <p>Frontend JavaScript murni terhubung ke REST API Laravel Modul 4-5.</p>
     </header>
 
+    <div class="layout">
+    <div class="rail">
     <section class="card">
       <h2>Login Admin</h2>
       <p class="hint">POST /api/books di backend perpustakaan dilindungi role admin, jadi login dulu sebelum menambah buku. Katalog tetap bisa dilihat tanpa login.</p>
@@ -56,6 +59,8 @@
       </form>
     </section>
 
+    </div>
+
     <section class="card">
       <div class="row between">
         <h2>Daftar Buku</h2>
@@ -63,6 +68,7 @@
       </div>
       <div id="book-list">Memuat data...</div>
     </section>
+    </div>
   </main>
 
   <script src="app.js"></script>

@@ -35,13 +35,14 @@ async function getBooks() {
       }
 
       const text = document.createElement('div');
+      text.className = 'meta';
       const title = document.createElement('strong');
       title.textContent = book.title;
       const author = document.createElement('span');
-      author.textContent = ` — ${book.author}`;
+      author.textContent = book.author;
       const status = document.createElement('small');
       status.textContent = book.is_available ? 'Tersedia' : 'Sedang dipinjam';
-      text.append(title, author, document.createElement('br'), status);
+      text.append(title, author, status);
       item.append(text);
       return item;
     }));
