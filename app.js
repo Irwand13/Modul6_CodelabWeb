@@ -132,7 +132,7 @@ async function login(event) {
     if (!response.ok) throw new Error('login gagal');
 
     const result = await response.json();
-    localStorage.setItem('token', result.data.token);
+    localStorage.setItem('token', result.token);
     document.querySelector('#login-status').textContent = 'Login berhasil, token tersimpan.';
   } catch (error) {
     document.querySelector('#login-status').textContent = '';
