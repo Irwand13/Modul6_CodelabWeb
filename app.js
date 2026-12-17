@@ -32,6 +32,11 @@ async function getBooks() {
         img.src = book.file_url;
         img.alt = book.title;
         item.append(img);
+      } else {
+        const cover = document.createElement('div');
+        cover.className = 'cover';
+        cover.textContent = (book.title || '?').trim().charAt(0).toUpperCase();
+        item.append(cover);
       }
 
       const text = document.createElement('div');
